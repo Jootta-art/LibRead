@@ -2,6 +2,14 @@
 
 Leitor de EPUB para Android, feito para ler com calma: texto bem paginado, leitura em voz alta (TTS) que acompanha a tela, música ambiente durante a leitura e anotações com exportação em Markdown.
 
+## Capturas de tela
+
+<p align="center">
+  <img src="screenshots/01-carrossel.jpg" width="250" alt="Estante em modo carrossel">
+  <img src="screenshots/02-leitura.jpg" width="250" alt="Tela de leitura">
+  <img src="screenshots/03-ajustes.jpg" width="250" alt="Painel de ajustes">
+</p>
+
 ## Recursos da versão 1.0 (final)
 
 - Biblioteca com os modos **Carrossel**, **Galeria** e **Lista**, em uma estante desenhada à mão (prateleiras, velas, luminárias e galhos);
