@@ -76,6 +76,13 @@ Na rolagem contínua, esses gestos de borda ficam desativados.
 - Seleção de texto com menu no **centro da tela** (Copiar, Marcar, Nota) — aparece só depois que a seleção firma, sem atrapalhar quem está selecionando devagar;
 - Anotações e marcações com exportação em Markdown, marcadores de página e progresso de leitura.
 
+## Versão web
+
+O LibRead também roda no navegador, sem instalar nada:
+**https://jootta-art.github.io/LibRead/**
+
+A versão web lê EPUBs do próprio navegador (importe com o botão **+** ou arrastando o arquivo), com estante em carrossel/galeria/lista, leitura paginada ou contínua, TTS do sistema que acompanha a tela, música ambiente e notas/marcas salvas localmente. O código está na pasta [`web/`](web).
+
 ## Código-fonte
 
 O código-fonte completo da v1.0 final está na pasta [`source/`](source):

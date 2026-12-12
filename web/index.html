@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LibRead — sua estante de EPUB</title>
+<meta name="description" content="Leitor de EPUB para a web: estante em carrossel, leitura paginada, TTS que acompanha a tela, música ambiente e anotações em Markdown.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ SHELF ============ -->
+<section id="shelf">
+  <header class="shelf-head">
+    <div class="brand">
+      <h1>LibRead</h1>
+      <p>sua estante de EPUB</p>
+    </div>
+    <div class="head-actions">
+      <button id="modeBtn" type="button">Carrossel</button>
+      <button id="addBtn" type="button" class="add" aria-label="Adicionar EPUB">+</button>
+      <input type="file" id="fileInput" accept=".epub,application/epub+zip,application/zip,application/octet-stream" multiple hidden>
+    </div>
+  </header>
+
+  <div id="shelfArea">
+    <div id="carouselView" class="view">
+      <button id="carPrev" class="car-arrow" type="button" aria-label="Livro anterior">‹</button>
+      <div id="carouselStage"></div>
+      <button id="carNext" class="car-arrow" type="button" aria-label="Próximo livro">›</button>
+    </div>
+    <div id="gridView" class="view hidden"></div>
+    <div id="listView" class="view hidden"></div>
+    <div id="emptyState" class="hidden">
+      <p class="empty-title">Sua estante está vazia</p>
+      <p>Adicione um arquivo .epub do seu celular para começar a ler.</p>
+      <button id="emptyAddBtn" type="button">Adicionar EPUB</button>
+    </div>
+  </div>
+
+  <div id="shelfInfo" class="hidden">
+    <h2 id="shelfTitle"></h2>
+    <p id="shelfAuthor"></p>
+    <p id="shelfDesc"></p>
+    <p id="shelfPos"></p>
+  </div>
+
+  <button id="homeMusicBtn" type="button" aria-label="Tocar ou pausar música">▶</button>
+  <div id="dropHint" class="hidden">Solte o EPUB aqui para importar</div>
+</section>
+
+<!-- ============ READER ============ -->
+<section id="reader" class="hidden">
+  <div id="viewport">
+    <div id="chapter"></div>
+  </div>
+  <div id="brightOverlay"></div>
+  <div id="hud">0% · 0% · ~0 min</div>
+  <button id="gearBtn" type="button" aria-label="Ajustes">⚙</button>
+  <div id="exitHint">Puxe para sair</div>
+</section>
+
+<!-- ============ MEDIA POPUP ============ -->
+<div id="mediaScrim" class="hidden"></div>
+<div id="mediaPopup" class="hidden">
+  <div class="media-title">Mídia</div>
+  <button type="button" data-media="0">Voz: falar / pausar</button>
+  <button type="button" data-media="1">Música: tocar / pausar</button>
+  <button type="button" data-media="2">Opções de áudio e música</button>
+</div>
+
+<!-- ============ SETTINGS PANEL ============ -->
+<aside id="panel" class="hidden">
+  <header>
+    <span>Ajustes</span>
+    <button id="panelClose" type="button" aria-label="Fechar">✕</button>
+  </header>
+  <nav class="tabs">
+    <button type="button" data-tab="appearance" class="on">Aparência</button>
+    <button type="button" data-tab="type">Tipografia</button>
+    <button type="button" data-tab="page">Página</button>
+    <button type="button" data-tab="audio">Áudio</button>
+    <button type="button" data-tab="notes">Notas</button>
+  </nav>
+
+  <div class="tabpage" id="tab-appearance">
+    <h4>Tema</h4>
+    <div id="themeRow" class="swrow"></div>
+    <h4>Cor do texto</h4>
+    <div id="inkRow" class="swrow"></div>
+    <h4>Fonte</h4>
+    <div id="fontRow" class="pillrow"></div>
+  </div>
+
+  <div class="tabpage hidden" id="tab-type">
+    <h4>Tamanho da fonte <span id="sizeVal" class="val"></span></h4>
+    <input type="range" id="sizeRange" min="13" max="30" step="0.5">
+    <h4>Espaçamento entre linhas <span id="lineVal" class="val"></span></h4>
+    <input type="range" id="lineRange" min="1.2" max="2.1" step="0.05">
+    <h4>Alinhamento</h4>
+    <div class="pillrow">
+      <button type="button" id="alignJustify" class="pill">Justificado</button>
+      <button type="button" id="alignLeft" class="pill">Esquerda</button>
+    </div>
+  </div>
+
+  <div class="tabpage hidden" id="tab-page">
+    <h4>Margens <span id="marginVal" class="val"></span></h4>
+    <input type="range" id="marginRange" min="0" max="80" step="2">
+    <h4>Modo de leitura</h4>
+    <div class="pillrow">
+      <button type="button" id="modePaged" class="pill">Paginado</button>
+      <button type="button" id="modeScroll" class="pill">Rolagem contínua</button>
+    </div>
+    <h4>Efeito de virar página</h4>
+    <div class="pillrow">
+      <button type="button" id="fxNone" class="pill">Nenhum</button>
+      <button type="button" id="fxFade" class="pill">Esmaecer</button>
+    </div>
+  </div>
+
+  <div class="tabpage hidden" id="tab-audio">
+    <button type="button" id="ttsToggle" class="bigbtn">Ouvir em voz alta</button>
+    <h4>Voz</h4>
+    <select id="voiceSelect"></select>
+    <h4>Velocidade da voz <span id="rateVal" class="val"></span></h4>
+    <input type="range" id="rateRange" min="0.6" max="1.8" step="0.05">
+    <h4>Música de fundo</h4>
+    <div class="music-row">
+      <span id="musicName">—</span>
+      <span class="music-ctl">
+        <button type="button" id="musicPrev" aria-label="Faixa anterior">⏮</button>
+        <button type="button" id="musicPlay" aria-label="Tocar ou pausar">▶</button>
+        <button type="button" id="musicNext" aria-label="Próxima faixa">⏭</button>
+      </span>
+    </div>
+    <h4>Volume <span id="volVal" class="val"></span></h4>
+    <input type="range" id="volRange" min="0" max="1" step="0.05">
+  </div>
+
+  <div class="tabpage hidden" id="tab-notes">
+    <h4>Notas e marcas deste livro</h4>
+    <div id="notesList"><p class="muted">Nenhuma nota ainda. Selecione um trecho para anotar.</p></div>
+    <button type="button" id="exportNotesBtn" class="bigbtn ghost">Exportar notas (.md)</button>
+  </div>
+
+  <footer><button type="button" id="resetBtn" class="linkbtn">Restaurar padrões</button></footer>
+</aside>
+<div id="panelScrim" class="hidden"></div>
+
+<!-- ============ TOC ============ -->
+<div id="tocDialog" class="hidden">
+  <header>Sumário <button type="button" id="tocClose" aria-label="Fechar">✕</button></header>
+  <ol id="tocList"></ol>
+</div>
+
+<!-- ============ NOTE DIALOG ============ -->
+<div id="noteDialog" class="hidden">
+  <div class="note-box">
+    <h3>Nova nota</h3>
+    <label>Título <input type="text" id="noteTitle"></label>
+    <blockquote id="noteExcerpt"></blockquote>
+    <label>Sua nota <textarea id="noteText" rows="4"></textarea></label>
+    <div class="note-actions">
+      <button type="button" id="noteCancel">Cancelar</button>
+      <button type="button" id="noteSave" class="primary">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<div id="selMenu" class="hidden"></div>
+<div id="toast" class="hidden"></div>
+
+<audio id="bgm" loop preload="none"></audio>
+<script src="jszip.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
