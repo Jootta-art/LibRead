@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="amber">#ffe2a85c</color>
+    <color name="amber_deep">#ffc88b45</color>
+    <color name="cream">#fff3ebdd</color>
+    <color name="ic_bg">#00000000</color>
+    <color name="ink">#ff17110c</color>
+    <color name="ink_card">#ff211912</color>
+    <color name="ink_panel">#ff221a13</color>
+    <color name="line">#ff2e241b</color>
+    <color name="muted">#ff9c8b78</color>
+    <color name="paper">#fffaf6ec</color>
+</resources>

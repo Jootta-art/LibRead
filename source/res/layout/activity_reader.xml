@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/root" android:background="#fffaf6ec" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.folha.reader.ReaderWebView android:id="@id/web" android:background="@android:color/transparent" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <LinearLayout android:gravity="center_vertical" android:layout_gravity="top" android:orientation="horizontal" android:id="@id/topbar" android:background="@drawable/bg_bar" android:paddingLeft="4.0dip" android:paddingRight="4.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="10.0dip" android:layout_marginTop="10.0dip" android:layout_marginRight="10.0dip">
+        <TextView android:textSize="32.0sp" android:textColor="@color/cream" android:gravity="center" android:id="@id/btn_back" android:layout_width="44.0dip" android:layout_height="44.0dip" android:text="‹" />
+        <TextView android:textSize="14.0sp" android:textColor="@color/cream" android:ellipsize="end" android:id="@id/bar_title" android:paddingLeft="4.0dip" android:paddingRight="4.0dip" android:layout_width="0.0dip" android:layout_height="wrap_content" android:maxLines="1" android:layout_weight="1.0" />
+    </LinearLayout>
+    <LinearLayout android:layout_gravity="bottom" android:orientation="vertical" android:id="@id/bottombar" android:background="@drawable/bg_bar" android:paddingLeft="16.0dip" android:paddingTop="10.0dip" android:paddingRight="16.0dip" android:paddingBottom="8.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="10.0dip" android:layout_marginRight="10.0dip" android:layout_marginBottom="10.0dip">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="12.0sp" android:textColor="@color/cream" android:ellipsize="end" android:id="@id/chapter_label" android:layout_width="0.0dip" android:layout_height="wrap_content" android:maxLines="1" android:layout_weight="1.0" />
+            <TextView android:textSize="12.0sp" android:textColor="@color/amber" android:id="@id/percent" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <SeekBar android:id="@id/seek" android:paddingLeft="0.0dip" android:paddingRight="0.0dip" android:layout_width="fill_parent" android:layout_height="30.0dip" android:layout_marginTop="2.0dip" android:progressTint="@color/amber" android:progressBackgroundTint="#ff3a2d21" android:thumbTint="@color/amber" />
+        <TextView android:textSize="11.0sp" android:textColor="@color/muted" android:id="@id/page_label" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <TextView android:textSize="14.0sp" android:textColor="@color/cream" android:layout_gravity="center|top" android:id="@id/gesture_hint" android:background="@drawable/bg_bar" android:paddingLeft="18.0dip" android:paddingTop="9.0dip" android:paddingRight="18.0dip" android:paddingBottom="9.0dip" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="90.0dip" />
+    <View android:id="@id/scrim" android:background="#00000000" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <TextView android:textSize="10.0sp" android:textColor="@color/cream" android:layout_gravity="start|bottom|center" android:id="@id/reader_hud" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="14.0dip" android:layout_marginBottom="12.0dip" android:shadowColor="#b3000000" android:shadowDy="1.0" android:shadowRadius="3.0" android:alpha="0.85" />
+    <LinearLayout android:orientation="vertical" android:id="@id/panel" android:background="@drawable/bg_panel_soft" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <View android:layout_gravity="center_horizontal" android:background="@drawable/bg_grabber" android:layout_width="36.0dip" android:layout_height="4.0dip" android:layout_marginTop="8.0dip" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="22.0dip" android:paddingTop="10.0dip" android:paddingRight="12.0dip" android:paddingBottom="6.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="@color/cream" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Ajustes" android:layout_weight="1.0" />
+            <TextView android:textSize="26.0sp" android:textColor="@color/muted" android:gravity="center" android:id="@id/btn_close" android:layout_width="44.0dip" android:layout_height="44.0dip" android:text="×" />
+        </LinearLayout>
+        <HorizontalScrollView android:paddingLeft="20.0dip" android:paddingTop="4.0dip" android:paddingRight="20.0dip" android:paddingBottom="8.0dip" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <LinearLayout android:orientation="horizontal" android:id="@id/panel_tabs" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </HorizontalScrollView>
+        <ScrollView android:id="@id/panel_scroll" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" android:fadeScrollbars="true">
+            <LinearLayout android:orientation="vertical" android:id="@id/panel_content" android:paddingLeft="22.0dip" android:paddingRight="22.0dip" android:paddingBottom="36.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="14.0sp" android:textColor="@color/pill_text" android:gravity="center" android:id="@id/btn_toc_panel" android:background="@drawable/bg_pill" android:layout_width="fill_parent" android:layout_height="46.0dip" android:layout_marginTop="6.0dip" android:text="Sumário" />
+                <TextView android:textSize="11.0sp" android:textColor="@color/muted" android:id="@id/sec_appearance" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" android:text="APARÊNCIA" android:letterSpacing="0.12" />
+                <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip">
+                    <TextView android:textSize="12.0sp" android:textColor="@color/muted" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Tema" android:layout_weight="1.0" android:letterSpacing="0.08" />
+                    <TextView android:textSize="12.0sp" android:textColor="@color/cream" android:id="@id/theme_val" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                </LinearLayout>
+                <HorizontalScrollView android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+                    <LinearLayout android:orientation="horizontal" android:id="@id/themes" android:paddingTop="6.0dip" android:paddingBottom="6.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                </HorizontalScrollView>
+                <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip">
+                    <TextView android:textSize="12.0sp" android:textColor="@color/muted" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Cor do texto" android:layout_weight="1.0" android:letterSpacing="0.08" />
+                    <TextView android:textSize="12.0sp" android:textColor="@color/cream" android:id="@id/text_color_val" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                </LinearLayout>
+                <HorizontalScrollView android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip">
+                    <LinearLayout android:orientation="horizontal" android:id="@id/text_colors" android:paddingTop="4.0dip" android:paddingBottom="4.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                </HorizontalScrollView>
+                <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="18.0dip">
+                    <TextView android:textSize="12.0sp" android:textColor="@color/muted" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Fonte" android:layout_weight="1.0" android:letterSpacing="0.08" />
+                    <TextView android:textSize="12.0sp" android:textColor="@color/cream" android:id="@id/font_val" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                </LinearLayout>
+                <HorizontalScrollView android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip">
+                    <LinearLayout android:orientation="horizontal" android:id="@id/fonts" android:paddingTop="4.0dip" android:paddingBottom="4.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                </HorizontalScrollView>
+                <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="18.0dip">
+                    <TextView android:textSize="12.0sp" android:textColor="@color/muted" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Textura do papel" android:layout_weight="1.0" android:letterSpacing="0.08" />
+                    <TextView android:textSize="12.0sp" android:textColor="@color/cream" android:id="@id/texture_val" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                </LinearLayout>
+                <HorizontalScrollView android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip">
+                    <LinearLayout android:orientation="horizontal" android:id="@id/textures" android:paddingTop="4.0dip" android:paddingBottom="4.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                </HorizontalScrollView>
+                <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+                    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <TextView android:textSize="14.0sp" android:textColor="@color/cream" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Intensidade da textura" android:layout_weight="1.0" />
+                        <TextView android:textSize="13.0sp" android:textColor="@color/amber" android:id="@id/v_tex" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    </LinearLayout>
+                    <SeekBar android:id="@id/s_tex" android:paddingLeft="0.0dip" android:paddingRight="0.0dip" android:layout_width="fill_parent" android:layout_height="34.0dip" android:progressTint="@color/amber" android:progressBackgroundTint="#ff3a2d21" android:thumbTint="@color/amber" />
+                </LinearLayout>
+                <TextView android:textSize="11.0sp" android:textColor="@color/muted" android:id="@id/sec_type" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="18.0dip" android:text="TIPOGRAFIA" android:letterSpacing="0.12" />
+                <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip">
+                    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <TextView android:textSize="14.0sp" android:textColor="@color/cream" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Tamanho do texto" android:layout_weight="1.0" />
+                        <TextView android:textSize="13.0sp" android:textColor="@color/amber" android:id="@id/v_size" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    </LinearLayout>
+                    <SeekBar android:id="@id/s_size" android:paddingLeft="0.0dip" android:paddingRight="0.0dip" android:layout_width="fill_parent" android:layout_height="34.0dip" android:progressTint="@color/amber" android:progressBackgroundTint="#ff3a2d21" android:thumbTint="@color/amber" />
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+                    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <TextView android:textSize="14.0sp" android:textColor="@color/cream" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Entrelinha" android:layout_weight="1.0" />
+                        <TextView android:textSize="13.0sp" android:textColor="@color/amber" android:id="@id/v_line" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    </LinearLayout>
+                    <SeekBar android:id="@id/s_line" android:paddingLeft="0.0dip" android:paddingRight="0.0dip" android:layout_width="fill_parent" android:layout_height="34.0dip" android:progressTint="@color/amber" android:progressBackgroundTint="#ff3a2d21" android:thumbTint="@color/amber" />
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+                    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <TextView android:textSize="14.0sp" android:textColor="@color/cream" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Espaço entre parágrafos" android:layout_weight="1.0" />
+                        <TextView android:textSize="13.0sp" android:textColor="@color/amber" android:id="@id/v_para" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    </LinearLayout>
+                    <SeekBar android:id="@id/s_para" android:paddingLeft="0.0dip" android:paddingRight="0.0dip" android:layout_width="fill_parent" android:layout_height="34.0dip" android:progressTint="@color/amber" android:progressBackgroundTint="#ff3a2d21" android:thumbTint="@color/amber" />
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+                    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <TextView android:textSize="14.0sp" android:textColor="@color/cream" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Recuo da primeira linha" android:layout_weight="1.0" />
+                        <TextView android:textSize="13.0sp" android:textColor="@color/amber" android:id="@id/v_indent" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    </LinearLayout>
+                    <SeekBar android:id="@id/s_indent" android:paddingLeft="0.0dip" android:paddingRight="0.0dip" android:layout_width="fill_parent" android:layout_height="34.0dip" android:progressTint="@color/amber" android:progressBackgroundTint="#ff3a2d21" android:thumbTint="@color/amber" />
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+                    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <TextView android:textSize="14.0sp" android:textColor="@color/cream" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Margens" android:layout_weight="1.0" />
+                        <TextView android:textSize="13.0sp" android:textColor="@color/amber" android:id="@id/v_margin" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    </LinearLayout>
+                    <SeekBar android:id="@id/s_margin" android:paddingLeft="0.0dip" android:paddingRight="0.0dip" android:layout_width="fill_parent" android:layout_height="34.0dip" android:progressTint="@color/amber" android:progressBackgroundTint="#ff3a2d21" android:thumbTint="@color/amber" />
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+                    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <TextView android:textSize="14.0sp" android:textColor="@color/cream" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Espaçamento das letras" android:layout_weight="1.0" />
+                        <TextView android:textSize="13.0sp" android:textColor="@color/amber" android:id="@id/v_letter" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    </LinearLayout>
+                    <SeekBar android:id="@id/s_letter" android:paddingLeft="0.0dip" android:paddingRight="0.0dip" android:layout_width="fill_parent" android:layout_height="34.0dip" android:progressTint="@color/amber" android:progressBackgroundTint="#ff3a2d21" android:thumbTint="@color/amber" />
+                </LinearLayout>
+                <TextView android:textSize="11.0sp" android:textColor="@color/muted" android:id="@id/sec_page" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="18.0dip" android:text="PÁGINA" android:letterSpacing="0.12" />
+                <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip">
+                    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <TextView android:textSize="14.0sp" android:textColor="@color/cream" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Brilho da tela" android:layout_weight="1.0" />
+                        <TextView android:textSize="13.0sp" android:textColor="@color/amber" android:id="@id/v_bright" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    </LinearLayout>
+                    <SeekBar android:id="@id/s_bright" android:paddingLeft="0.0dip" android:paddingRight="0.0dip" android:layout_width="fill_parent" android:layout_height="34.0dip" android:progressTint="@color/amber" android:progressBackgroundTint="#ff3a2d21" android:thumbTint="@color/amber" />
+                </LinearLayout>
+                <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="18.0dip">
+                    <TextView android:textSize="13.0sp" android:textColor="@color/pill_text" android:gravity="center" android:id="@id/t_align" android:background="@drawable/bg_pill" android:layout_width="0.0dip" android:layout_height="46.0dip" android:text="Justificado" android:layout_weight="1.0" />
+                    <TextView android:textSize="13.0sp" android:textColor="@color/pill_text" android:gravity="center" android:id="@id/t_hyphen" android:background="@drawable/bg_pill" android:layout_width="0.0dip" android:layout_height="46.0dip" android:layout_marginLeft="8.0dip" android:text="Hifenizar" android:layout_weight="1.0" />
+                </LinearLayout>
+                <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip">
+                    <TextView android:textSize="13.0sp" android:textColor="@color/pill_text" android:gravity="center" android:id="@id/t_keep" android:background="@drawable/bg_pill" android:layout_width="0.0dip" android:layout_height="46.0dip" android:text="Tela acesa" android:layout_weight="1.0" />
+                    <TextView android:textSize="13.0sp" android:textColor="@color/pill_text" android:gravity="center" android:id="@id/t_two" android:background="@drawable/bg_pill" android:layout_width="0.0dip" android:layout_height="46.0dip" android:layout_marginLeft="8.0dip" android:text="Duas páginas" android:layout_weight="1.0" />
+                    <TextView android:textSize="13.0sp" android:textColor="@color/pill_text" android:gravity="center" android:id="@id/t_scroll" android:background="@drawable/bg_pill" android:layout_width="0.0dip" android:layout_height="46.0dip" android:layout_marginLeft="8.0dip" android:text="Rolagem" android:layout_weight="1.0" />
+                </LinearLayout>
+                <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="18.0dip">
+                    <TextView android:textSize="12.0sp" android:textColor="@color/muted" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Virada de página" android:layout_weight="1.0" android:letterSpacing="0.08" />
+                    <TextView android:textSize="12.0sp" android:textColor="@color/cream" android:id="@id/effect_val" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                </LinearLayout>
+                <HorizontalScrollView android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip">
+                    <LinearLayout android:orientation="horizontal" android:id="@id/effects" android:paddingTop="4.0dip" android:paddingBottom="4.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                </HorizontalScrollView>
+                <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="14.0dip">
+                    <TextView android:textSize="12.0sp" android:textColor="@color/muted" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Velocidade do efeito" android:layout_weight="1.0" />
+                    <TextView android:textSize="12.0sp" android:textColor="@color/cream" android:id="@id/v_turn" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                </LinearLayout>
+                <SeekBar android:id="@id/s_turn" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+                <TextView android:textSize="11.0sp" android:textColor="@color/muted" android:id="@id/sec_audio" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="18.0dip" android:text="ÁUDIO" android:letterSpacing="0.12" />
+                <TextView android:textSize="14.0sp" android:textColor="@color/pill_text" android:gravity="center" android:id="@id/btn_tts_panel" android:background="@drawable/bg_pill" android:layout_width="fill_parent" android:layout_height="46.0dip" android:layout_marginTop="8.0dip" android:text="Ouvir em voz alta" />
+                <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip">
+                    <TextView android:textSize="14.0sp" android:textColor="@color/cream" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Mecanismo de voz" android:layout_weight="1.0" />
+                    <TextView android:textSize="13.0sp" android:textColor="@color/amber" android:id="@id/tts_engine_val" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Padrão do sistema" />
+                </LinearLayout>
+                <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip">
+                    <TextView android:textSize="14.0sp" android:textColor="@color/cream" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Voz" android:layout_weight="1.0" />
+                    <TextView android:textSize="13.0sp" android:textColor="@color/amber" android:id="@id/tts_voice_val" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Automática" />
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+                    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <TextView android:textSize="14.0sp" android:textColor="@color/cream" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Velocidade da voz" android:layout_weight="1.0" />
+                        <TextView android:textSize="13.0sp" android:textColor="@color/amber" android:id="@id/v_tts_rate" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    </LinearLayout>
+                    <SeekBar android:id="@id/s_tts_rate" android:paddingLeft="0.0dip" android:paddingRight="0.0dip" android:layout_width="fill_parent" android:layout_height="34.0dip" android:progressTint="@color/amber" android:progressBackgroundTint="#ff3a2d21" android:thumbTint="@color/amber" />
+                </LinearLayout>
+                <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="14.0dip">
+                    <TextView android:textSize="14.0sp" android:textColor="@color/cream" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Música de fundo" android:layout_weight="1.0" />
+                    <TextView android:textSize="13.0sp" android:textColor="@color/amber" android:id="@id/music_track_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Serena" />
+                </LinearLayout>
+                <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip">
+                    <TextView android:textSize="16.0sp" android:textColor="@color/pill_text" android:gravity="center" android:id="@id/btn_music_prev" android:background="@drawable/bg_pill" android:layout_width="0.0dip" android:layout_height="46.0dip" android:text="⏮" android:layout_weight="1.0" />
+                    <TextView android:textSize="16.0sp" android:textColor="@color/pill_text" android:gravity="center" android:id="@id/btn_music_play" android:background="@drawable/bg_pill" android:layout_width="0.0dip" android:layout_height="46.0dip" android:layout_marginLeft="8.0dip" android:text="▶" android:layout_weight="1.0" />
+                    <TextView android:textSize="16.0sp" android:textColor="@color/pill_text" android:gravity="center" android:id="@id/btn_music_next" android:background="@drawable/bg_pill" android:layout_width="0.0dip" android:layout_height="46.0dip" android:layout_marginLeft="8.0dip" android:text="⏭" android:layout_weight="1.0" />
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+                    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <TextView android:textSize="14.0sp" android:textColor="@color/cream" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Volume da música" android:layout_weight="1.0" />
+                        <TextView android:textSize="13.0sp" android:textColor="@color/amber" android:id="@id/v_music_vol" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    </LinearLayout>
+                    <SeekBar android:id="@id/s_music_vol" android:paddingLeft="0.0dip" android:paddingRight="0.0dip" android:layout_width="fill_parent" android:layout_height="34.0dip" android:progressTint="@color/amber" android:progressBackgroundTint="#ff3a2d21" android:thumbTint="@color/amber" />
+                </LinearLayout>
+                <TextView android:textSize="13.0sp" android:textColor="@color/muted" android:gravity="center" android:id="@id/btn_reset" android:layout_width="fill_parent" android:layout_height="48.0dip" android:layout_marginTop="18.0dip" android:text="Restaurar padrões" />
+                <TextView android:textSize="11.0sp" android:textColor="@color/muted" android:id="@id/sec_notes" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="18.0dip" android:text="NOTAS" android:letterSpacing="0.12" />
+                <LinearLayout android:orientation="vertical" android:id="@id/notes_list" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+</FrameLayout>

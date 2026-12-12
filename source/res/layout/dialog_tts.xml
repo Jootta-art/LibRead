@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@drawable/bg_panel" android:paddingLeft="22.0dip" android:paddingTop="18.0dip" android:paddingRight="22.0dip" android:paddingBottom="20.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="21.0sp" android:textStyle="bold" android:textColor="@color/cream" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Ouvir" android:layout_weight="1.0" android:fontFamily="serif" />
+        <TextView android:textSize="14.0sp" android:textColor="@color/muted" android:gravity="center" android:id="@id/tts_close" android:background="@drawable/bg_pill" android:layout_width="40.0dip" android:layout_height="40.0dip" android:text="✕" />
+    </LinearLayout>
+    <TextView android:textSize="12.0sp" android:textColor="@color/muted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="Leitura em voz alta" />
+    <TextView android:textSize="13.0sp" android:textColor="@color/cream" android:gravity="center_vertical" android:id="@id/tts_lang_label" android:background="@drawable/bg_pill" android:paddingLeft="16.0dip" android:paddingRight="14.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="46.0dip" android:layout_marginTop="10.0dip" />
+    <TextView android:textSize="10.0sp" android:textColor="@color/muted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18.0dip" android:text="MOTOR DE VOZ" android:letterSpacing="0.12" />
+    <HorizontalScrollView android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip">
+        <LinearLayout android:orientation="horizontal" android:id="@id/tts_engines" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </HorizontalScrollView>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/tts_voice_row" android:background="@drawable/bg_pill" android:paddingLeft="16.0dip" android:paddingRight="14.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="50.0dip" android:layout_marginTop="8.0dip">
+        <TextView android:textSize="13.0sp" android:textColor="@color/muted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Voz" />
+        <TextView android:textSize="13.0sp" android:textColor="@color/cream" android:ellipsize="end" android:gravity="right" android:id="@id/tts_voice_val" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_marginLeft="12.0dip" android:maxLines="1" android:layout_weight="1.0" />
+        <TextView android:textSize="20.0sp" android:textColor="@color/amber" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8.0dip" android:text="›" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dip">
+        <TextView android:textSize="10.0sp" android:textColor="@color/muted" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="VELOCIDADE" android:layout_weight="1.0" android:letterSpacing="0.12" />
+        <TextView android:textSize="12.0sp" android:textColor="@color/cream" android:id="@id/tts_speed_val" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <SeekBar android:id="@id/tts_speed" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" />
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip">
+        <TextView android:textSize="10.0sp" android:textColor="@color/muted" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="ENTONAÇÃO" android:layout_weight="1.0" android:letterSpacing="0.12" />
+        <TextView android:textSize="12.0sp" android:textColor="@color/cream" android:id="@id/tts_pitch_val" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <SeekBar android:id="@id/tts_pitch" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" />
+    <TextView android:textSize="13.0sp" android:textColor="@color/pill_text" android:gravity="center" android:id="@id/tts_hl_toggle" android:background="@drawable/bg_pill" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="46.0dip" android:layout_marginTop="12.0dip" />
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dip">
+        <FrameLayout android:id="@id/tts_eq_holder" android:layout_width="48.0dip" android:layout_height="28.0dip" />
+        <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#ff1a120b" android:gravity="center" android:id="@id/tts_action" android:background="@drawable/bg_accent" android:focusable="true" android:clickable="true" android:layout_width="0.0dip" android:layout_height="54.0dip" android:layout_marginLeft="12.0dip" android:text="▶  Ouvir" android:layout_weight="1.0" />
+    </LinearLayout>
+</LinearLayout>

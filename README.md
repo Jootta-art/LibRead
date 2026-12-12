@@ -20,6 +20,15 @@ Leitor de EPUB para Android, feito para ler com calma: texto bem paginado, leitu
 - Seleção de texto com menu no **centro da tela** (Copiar, Marcar, Nota) — aparece só depois que a seleção firma, sem atrapalhar quem está selecionando devagar;
 - Anotações e marcações com exportação em Markdown, marcadores de página e progresso de leitura.
 
+## Código-fonte
+
+O código-fonte completo da v1.0 final está na pasta [`source/`](source):
+
+- `source/smali/` — bytecode Dalvik descompilado do APK final (Java original não está disponível; o smali é a representação completa e compilável do app);
+- `source/assets/` — `reader.js`/`reader.css` do leitor, músicas, fontes e texturas, exatamente como vão no APK;
+- `source/res/` + `source/AndroidManifest.xml` — recursos e manifesto decodificados;
+- `build.sh` — recompila o APK a partir do fonte (requer `apktool`, `zipalign`, `apksigner` e JDK; gera uma chave de debug se `folha.keystore` não existir).
+
 ## Instalação
 
 Baixe o APK na página de [Releases](../../releases) e instale no Android.
